@@ -1,96 +1,462 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script defer src="/_vercel/insights/script.js"></script>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@exampledev/new.css@1.1.2/new.min.css"
-    />
-    <title>Vercel HTML Starter</title>
-    <meta
-      name="description"
-      content="High-performance HTML based website template."
-    />
-  </head>
-  <body>
-    <h1>Vercel HTML Starter</h1>
-    <p>
-      This template is a simple, but powerful single
-      <code>index.html</code> file deployed to
-      <a href="https://vercel.com">Vercel</a>. When your site is deployed, all
-      static assets (like HTML, JavaScript, CSS, images, and more) are deployed
-      globally to every
-      <a href="https://vercel.com/docs/concepts/edge-network/overview"
-        >Vercel Edge Network</a
-      >
-      region.
-    </p>
-    <h2>Simple, privacy-friendly analytics</h2>
-    <p>
-      Want to understand your visitor traffic? Vercel Analytics gives you
-      first-party, privacy-friendly traffic analytics for your HTML site. This
-      template is already configured using the following script:
-    </p>
-    <pre><code>&lt;script defer src="/_vercel/insights/script.js"&gt;&lt;/script&gt;</code></pre>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/analytics">Vercel Analytics</a>.
-    </p>
-    <h2>Integrated with git</h2>
-    <p>
-      Deploying updates to your site is as simple as
-      <code>git push</code> thanks to Vercel's advanced
-      <a href="https://vercel.com/docs/concepts/git">Git Integration</a>.
-      Support for GitHub, GitLab, Bitbucket is zero-configuration, and with the
-      flexible Vercel CLI and API, you can integrate with any tool possible.
-    </p>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/git">Git Integration</a>.
-    </p>
-    <h2>Fast <code>gzip</code> compression</h2>
-    <p>
-      To help ensure the smallest possible file sizes for your static assets,
-      the Vercel Edge Network compresses files by default using
-      <code>gzip</code>. You can also optionally use
-      <code>brotli</code> compressesion if you prefer.
-    </p>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/edge-network/compression"
-        >compression</a
-      >.
-    </p>
-    <h2>Advanced routing configuration</h2>
-    <p>
-      Vercel gives you a variety of ways to configure the routing of your
-      website. For example, adding redirects, rewrites, or headers to your page.
-      While you can use <code>vercel.json</code> to define these through JSON,
-      you can also express your routing configuration as code using
-      <a href="https://vercel.com/docs/concepts/functions/edge-middleware"
-        >Vercel Edge Middleware</a
-      >.
-    </p>
-    <p>
-      Middleware runs before the
-      <a href="https://vercel.com/docs/concepts/edge-network/caching"
-        >Vercel Edge Network Cache</a
-      >, so you can configure routing exactly as your application needs. For
-      example, this template uses <code>middleware.js</code> defined in the root
-      of the repository to add additional security headers to the site:
-    </p>
-    <pre><code>referrer-policy: origin-when-cross-origin
-strict-transport-security: max-age=31536000; includeSubDomains; preload
-x-content-type-options: nosniff
-x-dns-prefetch-control: on
-x-frame-options: DENY</code></pre>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/functions/edge-middleware"
-        >Vercel Edge Middleware</a
-      >.
-    </p>
-  </body>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorteo de colores navideño</title>
+<meta name="description" content="Sorteo navideño de colores en familia">
+<meta property="og:title" content="Sorteo de colores navideño">
+<meta property="og:description" content="Entra, elige tu familia y descubre qué color te toca esta Navidad">
+<meta property="og:image" content="https://html-starter-sigma-rust-30.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c3b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c3b2e;--bg2:#08271f;--ink:#f6f3ea;--mut:#b9cfc4;--red:#d62839;--gold:#f2c14e;--card:#0f4a3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Berkshire Swash",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.av{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid rgba(255,255,255,.35);flex:none;display:block}
+img.av{cursor:zoom-in;object-position:50% 25%}
+.chip{display:inline-block;width:.8em;height:.8em;border-radius:50%;border:2px solid rgba(255,255,255,.5);flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(120% 80% at 50% 0%,#14614b 0%,var(--bg) 55%,var(--bg2) 100%);padding:14px 0 22px}
+.snow{position:absolute;inset:-220px 0 0;pointer-events:none;opacity:.5;background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(3px 3px at 120px 80px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 200px 150px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 60px 190px,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 170px 20px,#fff 50%,transparent 51%);background-size:240px 220px;animation:fall 14s linear infinite}
+@keyframes fall{to{background-position:30px 220px,-20px 220px,15px 220px,-10px 220px,25px 220px}}
+.hero .wrap{position:relative;flex:1;display:flex;flex-direction:column;width:100%}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar h1{font-size:clamp(28px,6vw,40px)}
+.btns{display:flex;gap:8px;align-items:center}
+#mus{min-height:44px;padding:0 14px 0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.2);cursor:pointer;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+#mus::before{content:"";width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.4)}
+#mus[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#mus[aria-pressed=true]::before{background:var(--gold);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.3}}
+#res .bring{margin-top:10px;font-size:16px;color:var(--ink);background:rgba(0,0,0,.25);border-radius:12px;padding:8px 12px}
+#res .bring b{color:var(--gold)}
+#res .wa[hidden]{display:none}
+#res .pv{margin:14px auto 0;max-width:240px}
+#res .pv[hidden]{display:none}
+#res .pv img{display:block;width:100%;border-radius:14px;border:3px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.4);-webkit-touch-callout:default;user-select:auto}
+#res .pv figcaption{font-size:13px;color:var(--mut);margin-top:8px;font-weight:400}
+#res .wa{width:100%;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;min-height:52px;border-radius:16px;background:#25d366;color:#06301a;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 5px 0 #138a40}
+#res .wa:active{transform:translateY(3px);box-shadow:0 2px 0 #138a40}
+#res .wa svg{width:24px;height:24px}
+#snd{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.2);cursor:pointer;display:grid;place-items:center}
+#snd svg{width:22px;height:22px}
+.main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;max-width:520px;margin:0 auto;width:100%}
+.who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.who .av{width:60px;height:60px;border-color:var(--gold)}
+.who b{font-size:clamp(20px,4.5vw,26px)}
+.who button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;cursor:pointer;font-size:14px;color:var(--mut)}
+.orn{position:relative;width:min(64vw,38svh,300px)}
+.orn svg{display:block;width:100%;height:auto;transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
+.orn.spin svg{animation:shake .18s linear infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes shake{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.orn.pop svg{animation:pop .7s ease-out}
+@keyframes pop{0%{transform:scale(.85)}55%{transform:scale(1.1)}100%{transform:scale(1)}}
+#ball{transition:fill .08s}
+#q{font:700 120px "Berkshire Swash",Georgia,serif;fill:rgba(255,255,255,.85);transition:opacity .2s}
+.burst{position:absolute;left:50%;top:58%;width:0;height:0;pointer-events:none}
+.burst i{position:absolute;width:10px;height:10px;border-radius:50%;animation:fly 1.1s ease-out forwards}
+@keyframes fly{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+#res{min-height:92px;display:flex;flex-direction:column;justify-content:center}
+#res .t{font-weight:700;font-size:clamp(18px,4.2vw,22px)}
+#res .big{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:4px;font:400 clamp(44px,11vw,64px)/1 "Berkshire Swash",Georgia,serif;animation:rise .5s ease-out}
+#res .big .chip{width:.7em;height:.7em}
+@keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+#msg{margin:0;color:var(--mut);min-height:1.5em}
+#go{width:100%;min-height:58px;border:0;border-radius:16px;background:var(--red);color:#fff;font-weight:700;font-size:19px;cursor:pointer;box-shadow:0 6px 0 #8f1622;transition:transform .1s}
+#go:active{transform:translateY(3px);box-shadow:0 3px 0 #8f1622}
+#go:disabled{opacity:.55;cursor:default}
+#go[hidden]{display:none}
+.more{color:var(--mut);font-size:14px;text-decoration:none;margin-top:6px}
+</style>
+<section class="hero">
+<div class="snow"></div>
+<div class="wrap">
+<div class="bar"><h1>Sorteo de colores</h1><div class="btns"><button id="mus" type="button" aria-pressed="false">Música</button><button id="snd" type="button" aria-label="Silenciar sonido"></button></div></div>
+<div class="main">
+<div class="who" id="who"></div>
+<div class="orn" id="orn">
+<svg viewBox="0 0 240 290" aria-hidden="true">
+<line x1="120" y1="0" x2="120" y2="40" stroke="#f2c14e" stroke-width="2"/>
+<path d="M108 40a12 12 0 0 1 24 0" fill="none" stroke="#f2c14e" stroke-width="3"/>
+<rect x="98" y="44" width="44" height="26" rx="5" fill="#d9a62e"/>
+<rect x="98" y="50" width="44" height="4" fill="#f5d77a"/>
+<circle id="ball" cx="120" cy="174" r="104" fill="#1d6a52" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
+<path d="M18 164q25-18 51 0t51 0 51 0 51 0" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="5"/>
+<path d="M22 194q24 16 49 0t49 0 49 0 49 0" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="4"/>
+<ellipse cx="80" cy="124" rx="22" ry="34" transform="rotate(30 80 124)" fill="rgba(255,255,255,.25)"/>
+<text id="q" x="120" y="216" text-anchor="middle">?</text>
+</svg>
+<div class="burst" id="burst"></div>
+</div>
+<div id="res" aria-live="polite"></div>
+<button id="go" type="button" disabled>Sortear</button>
+<p id="msg" role="status">Conectando…</p>
+<a class="more" href="#tabla">Ver todas las familias ↓</a>
+</div>
+</div>
+</section>
+
+<style>
+.gar{background:var(--bg2);padding:34px 0 30px}
+.gar h2,.tab h2{font-size:clamp(28px,5vw,38px);margin-bottom:16px}
+.line{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;position:relative;padding-top:20px}
+.line::before{content:"";position:absolute;left:0;right:0;top:0;height:20px;border-bottom:3px solid #2f7d5d;border-radius:0 0 50% 50%}
+.it{text-align:center}
+.dot{width:clamp(44px,12vw,70px);aspect-ratio:1;border-radius:50%;margin:0 auto 8px;position:relative;box-shadow:inset -8px -8px 0 rgba(0,0,0,.15),inset 6px 6px 0 rgba(255,255,255,.25)}
+.dot::before{content:"";position:absolute;left:50%;top:-10px;width:14px;height:10px;margin-left:-7px;background:#d9a62e;border-radius:3px}
+.it.taken .dot{outline:3px solid var(--gold);outline-offset:3px}
+.it .av{width:34px;height:34px;margin:4px auto 2px}
+.it b{display:block;font-size:15px}
+.it span{display:block;font-size:13px;color:var(--mut);overflow-wrap:anywhere}
+</style>
+<style>
+.take{background:var(--red);color:#fff;padding:34px 0}
+.take h2{font-size:clamp(28px,5vw,38px)}
+.take>.wrap>p{margin:6px 0 18px;max-width:60ch}
+.items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.items{grid-template-columns:minmax(0,1fr)}}
+.itm{background:rgba(0,0,0,.18);border-radius:18px;padding:16px;display:flex;align-items:center;gap:14px}
+.itm svg{width:52px;height:52px;flex:none;color:var(--fc,#f2c14e)}
+.itm b{display:block;font-size:19px}
+.itm span{font-size:14px;opacity:.85}
+</style>
+<section class="take" id="take">
+<div class="wrap">
+<h2>¿Qué hay que llevar?</h2>
+<p id="takep">Cada familia va vestida y lleva tres cosas, todo del color que le toque en el sorteo:</p>
+<div class="items">
+<div class="itm"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 26h28l-4 16H14z" fill="currentColor" stroke="#fff" stroke-width="2"/><path d="M9 26c0-6 4-10 9-10 1-5 5-8 9-6 4-2 10 1 10 7 3 1 3 6 2 9z" fill="#fff"/><circle cx="24" cy="9" r="3" fill="currentColor" stroke="#fff" stroke-width="1.5"/></svg><div><b>Algo dulce</b><span>Un postre, galletas, dulces…</span></div></div>
+<div class="itm"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30h36a18 12 0 0 1-36 0z" fill="currentColor" stroke="#fff" stroke-width="2"/><path d="M12 28l4-12 5 11 4-14 4 14 5-10 3 11" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg><div><b>Algo salado</b><span>Picoteo, tablita, empanaditas…</span></div></div>
+<div class="itm"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 8h24l-3 34H15z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 20h20l-2 20H16z" fill="currentColor"/><path d="M30 4l-4 18" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg><div><b>Un bebestible</b><span>Jugo, bebida, cóctel…</span></div></div>
+<div class="itm"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 6l-11 7 4 9 5-3v23h18V19l5 3 4-9-11-7c-1 4-4 6-7 6s-6-2-7-6z" fill="currentColor" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><div><b>Ropa de tu color</b><span>Polera, gorro, accesorio… ¡toda la familia!</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="gar">
+<div class="wrap">
+<h2>Los colores</h2>
+<div class="line" id="line"></div>
+</div>
+</section>
+
+<style>
+.tab{background:var(--bg);padding:34px 0 50px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+th{font-size:13px;color:var(--mut);font-weight:500;background:rgba(0,0,0,.15)}
+tr:last-child td{border-bottom:0}
+td.c{white-space:nowrap;font-weight:700}
+td.c .chip{margin-right:6px;vertical-align:-1px}
+td.f{display:flex;align-items:center;gap:10px;font-weight:500}
+td.f .av{width:36px;height:36px}
+td.d{color:var(--mut);font-size:14px;white-space:nowrap}
+.empty td{text-align:center;color:var(--mut);padding:26px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;color:var(--mut);font-size:14px;align-items:center}
+.foot button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:transparent;cursor:pointer}
+.foot .yes{background:var(--red);border-color:var(--red)}
+</style>
+<section class="tab" id="tabla">
+<div class="wrap">
+<h2>Familias y colores</h2>
+<table><thead><tr><th>Familia</th><th>Color</th><th>Sorteado</th></tr></thead><tbody id="tb"><tr class="empty"><td colspan="3">Cargando…</td></tr></tbody></table>
+<div class="foot">
+<span id="cnt"></span>
+
+</div>
+</div>
+</section>
+
+<style>
+.modal{position:fixed;inset:0;z-index:10;background:rgba(4,20,15,.78);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .25s ease-out}
+.modal[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.box{width:100%;max-width:440px;max-height:calc(100svh - 32px);overflow:auto;background:var(--bg);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:22px 18px 18px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:up .3s ease-out}
+@keyframes up{from{transform:translateY(20px)}}
+.box h2{font-size:clamp(30px,7vw,38px);text-align:center}
+.box p{text-align:center;color:var(--mut);margin:6px 0 16px}
+.fams{display:grid;gap:8px}
+.fam{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 14px;border-radius:16px;border:2px solid rgba(255,255,255,.14);background:#06201a;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.fam:hover{border-color:var(--gold);background:#123f31}
+.fam .nm{flex:1;font-weight:700;font-size:17px;line-height:1.2}
+.fam .nm small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.fam .tag{flex:none;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700}
+.fam .arr{flex:none;color:var(--gold);font-size:20px}
+.fam.done{border-style:dashed}
+#close{display:block;margin:14px auto 0;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:transparent;cursor:pointer}
+#close[hidden]{display:none}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+<div class="box">
+<h2 id="mt">¿Qué familia eres?</h2>
+<p>Elige tu familia para participar en el sorteo</p>
+<div class="fams" id="fams"></div>
+<button type="button" id="close" hidden>Cancelar</button>
+</div>
+</div>
+
+<style>
+.lb{position:fixed;inset:0;z-index:20;background:rgba(4,20,15,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;animation:fade .2s ease-out;cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-width:min(92vw,620px);max-height:72svh;border-radius:22px;background:#fff;border:4px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.5);animation:zin .25s ease-out}
+@keyframes zin{from{transform:scale(.85)}}
+.lb p{margin:0;font:400 clamp(26px,6vw,36px)/1.1 "Berkshire Swash",Georgia,serif;text-align:center}
+.lb button{min-height:44px;padding:0 20px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:transparent;cursor:pointer}
+</style>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto de la familia"><img id="lbi" alt=""><p id="lbt"></p><button type="button">Cerrar</button></div>
+<script>
+{
+const C=[{id:'amarillo',n:'Amarillo',h:'#f5c518'},{id:'rojo',n:'Rojo',h:'#d62839'},{id:'azul',n:'Azul',h:'#2563eb'},{id:'verde',n:'Verde',h:'#22a55b'},{id:'blanco',n:'Blanco',h:'#f4f4f0'}];
+const FAM=[{id:'morales-araya',n:'Morales Araya'},{id:'daille-morales',n:'Daille Morales'},{id:'morales-valdivia',n:'Morales Valdivia'},{id:'araya-fredes',n:'Araya Fredes'},{id:'gonzalez-maulen',n:'Gonzalez Maulen'}];
+const $=s=>document.querySelector(s);
+const ball=$('#ball'),q=$('#q'),orn=$('#orn'),msgEl=$('#msg'),res=$('#res'),go=$('#go'),modal=$('#modal');
+const NEUTRAL='#1d6a52';
+let db=null,rows={},loaded=false,busy=false,sel=null;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let muted=store.get('sorteo-mute')==='1';
+sel=FAM.some(f=>f.id===store.get('sorteo-fam'))?store.get('sorteo-fam'):null;
+const API='https://cltmmcmxfvucrzrgrkyb.supabase.co/functions/v1/sorteo';
+const msg=t=>{msgEl.textContent=t};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const fmt=t=>{try{return new Date(t).toLocaleString('es-CL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return''}};
+const colorOf=id=>C.find(c=>rows[c.id]&&rows[c.id].key===id);
+const famOf=id=>FAM.find(f=>f.id===id);
+const av=id=>{const i=document.createElement('img');i.className='av';i.alt='Ver foto de la familia';i.src='img/'+id+'.webp';i.loading='lazy';i.dataset.id=id;i.tabIndex=0;i.setAttribute('role','button');return i};
+const chip=h=>{const s=document.createElement('span');s.className='chip';s.style.background=h;return s};
+
+/* sound */
+let ac=null;
+function audio(){if(muted)return null;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
+function tone(f,t0,dur,type,vol){const a=audio();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;const t=a.currentTime+t0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.05)}
+const tick=p=>tone(500+p*700,0,.05,'triangle',.18);
+function fanfare(){[523,659,784,1047].forEach((f,i)=>{tone(f,i*.11,.9,'sine',.22);tone(f*2,i*.11,.5,'sine',.05)});[1568,2093,2637].forEach((f,i)=>tone(f,.5+i*.07,.6,'sine',.06))}
+function drawSnd(){$('#snd').innerHTML=muted?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';$('#snd').setAttribute('aria-label',muted?'Activar sonido':'Silenciar sonido')}
+/* music: Jingle Bells (public domain) */
+const NF={C4:262,D4:294,E4:330,F4:349,G4:392,A4:440,B4:494,C5:523,D5:587,E5:659,F5:698,G5:784,A3:220,G3:196,F3:175,C3:131};
+const MEL=[['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4],['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],['E5',1],['D5',1],['D5',1],['E5',1],['D5',2],['G5',2],
+['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4],['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],['G5',1],['G5',1],['F5',1],['D5',1],['C5',4]];
+const BASS=['C3','G3','C3','G3','C3','G3','C3','G3','F3','C3','C3','G3','G3','G3','G3','G3','C3','G3','C3','G3','C3','G3','C3','G3','F3','C3','C3','G3','G3','G3','C3','C3'];
+const BEAT=.27;let musOn=false,musT=null,musG=null;
+function bell(a,f,t,d,v){const o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain();o.type='sine';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2.01;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(d,.35)*1.6);const g2=a.createGain();g2.gain.value=.25;o.connect(g);o2.connect(g2).connect(g);g.connect(musG);o.start(t);o2.start(t);o.stop(t+d*1.7+.4);o2.stop(t+d*1.7+.4)}
+function phrase(){if(!musOn||!ac)return;if(ac.state!=='running'){musT=setTimeout(phrase,400);return}const t0=ac.currentTime+.08;let t=t0;MEL.forEach(([n,b])=>{bell(ac,NF[n],t,b*BEAT,.16);t+=b*BEAT});BASS.forEach((n,i)=>bell(ac,NF[n],t0+i*BEAT*2,BEAT*1.6,.07));musT=setTimeout(phrase,(t-t0)*1000+400)}
+function setMusic(on){
+  if(on){const a=(()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}})();if(!a)return;
+    musG=a.createGain();musG.gain.value=.8;musG.connect(a.destination);musOn=true;phrase()}
+  else{musOn=false;clearTimeout(musT);if(musG&&ac){const g=musG;g.gain.setTargetAtTime(0,ac.currentTime,.08);setTimeout(()=>g.disconnect(),600)}}
+  $('#mus').setAttribute('aria-pressed',String(on));
+}
+let musWant=store.get('sorteo-mus')!=='0';
+$('#mus').setAttribute('aria-pressed',String(musWant));
+$('#mus').addEventListener('click',()=>{const on=!musOn;musWant=on;store.set('sorteo-mus',on?'1':'0');setMusic(on)});
+const kick=e=>{
+  if(ac&&ac.state!=='running'){try{ac.resume()}catch(x){}}
+  if(e.target&&e.target.closest&&e.target.closest('#mus'))return;
+  if(musWant&&!musOn)setMusic(true);
+};
+['touchend','click','keydown'].forEach(ev=>addEventListener(ev,kick,true));
+try{const a=new (window.AudioContext||window.webkitAudioContext)();if(a.state==='running'){ac=a;if(musWant)setMusic(true)}else a.close()}catch(e){}
+$('#snd').addEventListener('click',()=>{muted=!muted;store.set('sorteo-mute',muted?'1':'0');drawSnd();if(!muted)tone(880,0,.15,'sine',.15)});
+drawSnd();
+
+/* share card */
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+async function makeCard(f,c){
+  try{await Promise.all([document.fonts.load('80px "Berkshire Swash"'),document.fonts.load('700 40px "DM Sans"'),document.fonts.load('40px "DM Sans"')])}catch(e){}
+  const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='img/'+f.id+'.webp'});
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const g=x.createRadialGradient(W/2,0,50,W/2,300,1200);g.addColorStop(0,'#14614b');g.addColorStop(.5,'#0c3b2e');g.addColorStop(1,'#06201a');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<120;i++){const r=Math.random()*3+1;x.beginPath();x.arc(Math.random()*W,Math.random()*H,r,0,7);x.fill()}
+  x.textAlign='center';x.fillStyle='#f2c14e';x.font='64px "Berkshire Swash", Georgia, serif';x.fillText('Navidad en familia',W/2,120);
+  // photo
+  const pw=720,ph=560,px=(W-pw)/2,py=170;
+  x.save();rr(x,px,py,pw,ph,40);x.fillStyle='#fff';x.fill();x.clip();
+  const sc=Math.max(pw/img.width,ph/img.height),iw=img.width*sc,ih=img.height*sc;
+  x.drawImage(img,px+(pw-iw)/2,py+Math.min(0,(ph-ih)*.35),iw,ih);x.restore();
+  rr(x,px,py,pw,ph,40);x.lineWidth=10;x.strokeStyle='#f2c14e';x.stroke();
+  x.fillStyle='#f6f3ea';x.font='700 58px "DM Sans", sans-serif';x.fillText('Familia '+f.n,W/2,810);
+  x.font='40px "DM Sans", sans-serif';x.fillStyle='#b9cfc4';x.fillText('le tocó el color',W/2,870);
+  // ornament
+  const oy=1010;x.fillStyle='#d9a62e';x.fillRect(W/2-150-24,oy-88,48,26);
+  x.beginPath();x.arc(W/2-150,oy,72,0,7);x.fillStyle=c.h;x.fill();x.lineWidth=4;x.strokeStyle='rgba(0,0,0,.25)';x.stroke();
+  x.beginPath();x.ellipse(W/2-175,oy-25,14,24,.5,0,7);x.fillStyle='rgba(255,255,255,.35)';x.fill();
+  x.textAlign='left';x.fillStyle=c.id==='blanco'?'#ffffff':c.h;x.font='120px "Berkshire Swash", Georgia, serif';x.lineJoin='round';x.lineWidth=10;x.strokeStyle=c.id==='blanco'?'rgba(0,0,0,.35)':'#fff';x.strokeText(c.n,W/2-55,oy+42);x.fillText(c.n,W/2-55,oy+42);
+  // rules
+  rr(x,90,1120,W-180,150,28);x.fillStyle='rgba(0,0,0,.28)';x.fill();
+  x.textAlign='center';x.fillStyle='#f6f3ea';x.font='700 36px "DM Sans", sans-serif';x.fillText('Vamos vestidos de '+c.n.toLowerCase(),W/2,1182);
+  x.font='32px "DM Sans", sans-serif';x.fillStyle='#b9cfc4';x.fillText('y llevamos algo dulce, salado y un bebestible',W/2,1232);
+  return await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));
+}
+const cards={};
+function cardFor(f,c){const k=f.id+'|'+c.id;if(!cards[k]){const pr=makeCard(f,c);cards[k]={pr};pr.then(b=>{cards[k].blob=b;cards[k].url=URL.createObjectURL(b)},()=>{delete cards[k]})}return cards[k]}
+async function shareCard(f,c,btn){
+  const label=btn.lastChild.textContent;
+  try{
+    const cd=cardFor(f,c);
+    let blob=cd.blob;
+    if(!blob){btn.disabled=true;btn.lastChild.textContent='Preparando imagen…';blob=await cd.pr}
+    const name='Familia '+f.n+' - '+c.n+'.jpg';
+    const file=new File([blob],name,{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],text:`¡A la Familia ${f.n} le tocó el color ${c.n.toLowerCase()}! ${location.href.split('#')[0]}`})}catch(e){if(e&&e.name!=='AbortError')throw e}
+    }else{
+      const a=document.createElement('a');a.href=cd.url||URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();
+      msg('Imagen descargada: adjúntala en el grupo de WhatsApp.');
+    }
+  }catch(e){msg('No se pudo compartir la imagen. Mantén presionada la tarjeta para guardarla.')}
+  btn.disabled=false;btn.lastChild.textContent=label;
+}
+/* lightbox */
+const lb=$('#lb');let lbFrom=null;
+function openLb(id){const f=famOf(id);if(!f)return;lbFrom=document.activeElement;$('#lbi').src='img/'+id+'.webp';$('#lbi').alt='Familia '+f.n;$('#lbt').textContent='Familia '+f.n;lb.hidden=false;lb.querySelector('button').focus()}
+function closeLb(){lb.hidden=true;if(lbFrom&&lbFrom.focus)lbFrom.focus()}
+lb.addEventListener('click',closeLb);
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('img.av');if(t){e.stopPropagation();e.preventDefault();openLb(t.dataset.id)}},true);
+document.addEventListener('keydown',e=>{if(!lb.hidden&&e.key==='Escape'){e.stopImmediatePropagation();closeLb();return}const t=e.target;if(t.matches&&t.matches('img.av')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openLb(t.dataset.id)}},true);
+/* modal */
+const fb={};
+FAM.forEach(f=>{
+  const b=document.createElement('button');b.type='button';b.className='fam';
+  const nm=document.createElement('span');nm.className='nm';nm.append(document.createTextNode('Familia '+f.n));
+  const sm=document.createElement('small');nm.append(sm);
+  const tag=document.createElement('span');tag.className='tag';
+  const arr=document.createElement('span');arr.className='arr';arr.textContent='›';
+  b.append(av(f.id),nm,tag,arr);fb[f.id]={b,sm,tag};
+  b.addEventListener('click',()=>{sel=f.id;store.set('sorteo-fam',f.id);modal.hidden=true;res.textContent='';render();go.focus()});
+  $('#fams').append(b);
+});
+function openModal(){$('#close').hidden=!sel;modal.hidden=false;const first=$('#fams .fam');if(first)first.focus()}
+$('#close').addEventListener('click',()=>{modal.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden&&sel)modal.hidden=true});
+
+function showResult(f,c,fresh){
+  ball.style.fill=c.h;q.style.opacity='0';
+  res.textContent='';
+  const t=document.createElement('div');t.className='t';t.textContent=fresh?`¡A la Familia ${f.n} le tocó el color`:`El color de la Familia ${f.n} es`;
+  const big=document.createElement('div');big.className='big';big.append(chip(c.h),document.createTextNode(c.n));
+  const br=document.createElement('div');br.className='bring';
+  br.append(document.createTextNode('Vengan vestidos de '));
+  const cb=document.createElement('b');cb.textContent=c.n.toLowerCase();br.append(cb,document.createTextNode(' y traigan algo dulce, algo salado y un bebestible de ese color.'));
+  const wa=document.createElement('button');wa.type='button';wa.className='wa';
+  wa.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+  wa.append(document.createTextNode('Compartir imagen en WhatsApp'));
+  wa.addEventListener('click',()=>shareCard(f,c,wa));
+  const pv=document.createElement('figure');pv.className='pv';
+  const pi=document.createElement('img');pi.alt='Tarjeta de la Familia '+f.n+' con el color '+c.n;
+  const cap=document.createElement('figcaption');cap.textContent='Mantén presionada la tarjeta para compartirla o guardarla';
+  pv.append(pi,cap);pv.hidden=true;
+  const cd=cardFor(f,c);cd.pr.then(()=>{if(cd.url){pi.src=cd.url;pv.hidden=false}}).catch(()=>{});
+  res.append(t,big,br,wa,pv);
+}
+
+function render(){
+  if(busy)return;
+  // who
+  const who=$('#who');who.textContent='';
+  const f=famOf(sel);
+  if(f){const b=document.createElement('b');b.textContent='Familia '+f.n;const ch=document.createElement('button');ch.type='button';ch.textContent='Cambiar';ch.addEventListener('click',openModal);who.append(av(f.id),b,ch)}
+  const c=f&&colorOf(f.id);
+  if(c){showResult(f,c,false);go.hidden=true;if(loaded)msg('Cada familia sortea una sola vez.')}
+  else{
+    go.hidden=false;
+    if(!res.querySelector('.fresh')){ball.style.fill=NEUTRAL;q.style.opacity='1';res.textContent=''}
+    const left=C.filter(x=>!rows[x.id]).length;
+    go.disabled=!loaded||!f||!left;
+    go.textContent='Sortear';
+    if(loaded)msg(!f?'Elige tu familia para participar.':left?'La ropa, lo dulce, lo salado y el bebestible serán del color que salga.':'Ya se asignaron todos los colores.');
+  }
+  // what to bring
+  $('#take').style.setProperty('--fc',c?c.h:'#f2c14e');
+  $('#takep').textContent=c?`A la Familia ${f.n} le tocó el ${c.n.toLowerCase()}: vengan vestidos de ese color y con lo dulce, lo salado y el bebestible del mismo color.`:'Cada familia va vestida y lleva tres cosas, todo del color que le toque en el sorteo:';
+  // modal tags
+  FAM.forEach(x=>{const {b,sm,tag}=fb[x.id];const cc=colorOf(x.id);b.classList.toggle('done',!!cc);sm.textContent=cc?'Ya sorteó':'';tag.textContent='';if(cc)tag.append(chip(cc.h),document.createTextNode(cc.n))});
+  // garland
+  const line=$('#line');line.textContent='';
+  C.forEach(x=>{const d=rows[x.id];const it=document.createElement('div');it.className='it '+(d?'taken':'free');
+    const dot=document.createElement('div');dot.className='dot';dot.style.background=x.h;
+    const b=document.createElement('b');b.textContent=x.n;const s=document.createElement('span');s.textContent=d?'Familia '+String(d.familia||''):'Libre';
+    it.append(dot,b);if(d&&famOf(d.key))it.append(av(d.key));it.append(s);line.append(it)});
+  // table
+  const tb=$('#tb');tb.textContent='';
+  const list=C.filter(x=>rows[x.id]).map(x=>({x,d:rows[x.id]})).sort((a,b)=>(+a.d.at||0)-(+b.d.at||0));
+  if(!list.length){const tr=document.createElement('tr');tr.className='empty';const td=document.createElement('td');td.colSpan=3;td.textContent=loaded?'Aún no hay familias sorteadas.':'Cargando…';tr.append(td);tb.append(tr)}
+  list.forEach(({x,d})=>{const tr=document.createElement('tr');
+    const a=document.createElement('td');a.className='f';if(famOf(d.key))a.append(av(d.key));a.append(document.createTextNode('Familia '+String(d.familia||'')));
+    const b=document.createElement('td');b.className='c';b.append(chip(x.h),document.createTextNode(x.n));
+    const e=document.createElement('td');e.className='d';e.textContent=fmt(d.at);
+    tr.append(a,b,e);tb.append(tr)});
+  $('#cnt').textContent=loaded?`${list.length} de ${C.length} colores asignados`:'';
+}
+
+async function claim(f){
+  const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({familia_id:f.id})});
+  const d=await r.json().catch(()=>({}));
+  if(r.status===409)return null;
+  if(!r.ok||!d.color)throw new Error(d.error||'error');
+  rows[d.color]={familia:f.n,key:f.id,at:Date.now()};
+  return C.find(c=>c.id===d.color)||null;
+}
+
+function burst(h){const b=$('#burst');b.textContent='';const cols=[h,'#f2c14e','#fff',h];for(let i=0;i<28;i++){const e=document.createElement('i');const a=Math.random()*Math.PI*2,r=90+Math.random()*90;e.style.setProperty('--x',Math.cos(a)*r+'px');e.style.setProperty('--y',Math.sin(a)*r+'px');e.style.background=cols[i%4];b.append(e)}}
+
+go.addEventListener('click',async()=>{
+  const f=famOf(sel);
+  if(busy||!loaded||!f||colorOf(f.id))return;
+  const pool=C.filter(c=>!rows[c.id]);
+  if(!pool.length)return;
+  audio();
+  busy=true;go.disabled=true;go.textContent='Sorteando…';res.textContent='';msg('Mezclando los colores…');
+  q.style.opacity='0';orn.classList.add('spin');
+  let i=0,stop=false;
+  const pending=claim(f).then(c=>({c}),err=>({err}));
+  // fast spin while saving (at least 1.6 s)
+  const fast=(async()=>{const t0=Date.now();while(!stop){ball.style.fill=pool[i++%pool.length].h;tick(.3);await wait(70)}return Date.now()-t0})();
+  const [out]=await Promise.all([pending,wait(1600)]);
+  stop=true;await fast;
+  if(out.err||!out.c){orn.classList.remove('spin');busy=false;ball.style.fill=NEUTRAL;q.style.opacity='1';msg(out.err?'No se pudo guardar el sorteo. Intenta de nuevo.':'Justo se acabaron los colores.');render();return}
+  // slow down and land on the color
+  msg('Casi…');
+  const target=out.c,steps=16;
+  const seq=[];let j=i;for(let k=0;k<steps-1;k++)seq.push(pool[j++%pool.length]);seq.push(target);
+  for(let k=0;k<seq.length;k++){ball.style.fill=seq[k].h;tick(k/seq.length);await wait(80+Math.pow(k/seq.length,2.2)*520)}
+  await wait(350);
+  orn.classList.remove('spin');orn.classList.remove('pop');void orn.offsetWidth;orn.classList.add('pop');
+  fanfare();burst(target.h);
+  busy=false;
+  render();
+  showResult(f,target,true);
+  msg('¡Feliz Navidad!');
+});
+
+render();
+if(!sel)openModal();
+let last='';
+async function load(){
+  try{
+    const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw 0;
+    const d=await r.json();const sig=JSON.stringify(d.asignaciones||[]);
+    if(sig===last&&loaded)return;
+    last=sig;rows={};(d.asignaciones||[]).forEach(x=>{rows[x.color]={familia:x.familia,key:x.familia_id,at:Date.parse(x.created_at)}});
+    loaded=true;render();
+  }catch(e){if(!loaded)msg('No se pudo conectar con el sorteo. Reintentando…')}
+}
+load();setInterval(()=>{if(!document.hidden)load()},4000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+}
+</script>
+</body>
 </html>
